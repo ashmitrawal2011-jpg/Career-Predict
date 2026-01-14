@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CareerPredict</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #eef2ff, #e0e7ff, #c7d2fe);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #4f46e5;
+    }
+
+    nav button {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border: none;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(79,70,229,0.3);
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 90px 20px 60px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .hero h2 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hero span {
+      background: linear-gradient(90deg, #4f46e5, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #475569;
+    }
+
+    /* FORM CARD */
+    .card {
+      max-width: 900px;
+      margin: 40px auto 80px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid #c7d2fe;
+      font-size: 14px;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .predict-btn {
+      margin-top: 30px;
+      width: 100%;
+      padding: 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      cursor: pointer;
+      box-shadow: 0 20px 30px rgba(79,70,229,0.35);
+    }
+
+    /* RESULT */
+    .result {
+      margin-top: 30px;
+      padding: 25px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        margin: 20px;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1>CareerPredict</h1>
+    <button onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">
+      Get Started
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Discover the <span>Career That’s Right for You</span></h2>
+  <p>
+    Combine your grades, academic performance, interests, talents,
+    and skills to uncover your ideal career path.
+  </p>
+</section>
+
+<section class="card" id="form">
+  <h3>Career Prediction</h3>
+
+  <div class="grid">
+    <div class="field">
+      <label>Grade / Class</label>
+      <input id="grade" placeholder="10th, 12th, College" />
+    </div>
+
+    <div class="field">
+      <label>Academic Performance</label>
+      <select id="performance">
+        <option>Excellent</option>
+        <option>Good</option>
+        <option>Average</option>
+      </select>
+    </div>
+
+    <div class="field full">
+      <label>Interests</label>
+      <textarea id="interests" rows="2" placeholder="Technology, Art, Business..."></textarea>
+    </div>
+
+    <div class="field full">
+      <label>Skills & Talents</label>
+      <textarea id="skills" rows="2" placeholder="Problem solving, creativity, leadership..."></textarea>
+    </div>
+  </div>
+
+  <button class="predict-btn" onclick="predictCareer()">Predict My Career</button>
+
+  <div class="result" id="result">
+    <h4>Recommended Careers</h4>
+    <p id="output"></p>
+  </div>
+</section>
+
+<footer>
+  © 2026 CareerPredict • Designed for Future Success
+</footer>
+
+<script>
+  function predictCareer() {
+    const interests = document.getElementById("interests").value.toLowerCase();
+    const skills = document.getElementById("skills").value.toLowerCase();
+
+    let careers = [];
+
+    if (interests.includes("tech") || skills.includes("coding")) {
+      careers.push("Software Engineer", "AI Specialist", "Data Scientist");
+    }
+    if (interests.includes("design") || skills.includes("creative")) {
+      careers.push("UI/UX Designer", "Graphic Designer");
+    }
+    if (interests.includes("business") || skills.includes("leadership")) {
+      careers.push("Entrepreneur", "Product Manager");
+    }
+
+    if (careers.length === 0) {
+      careers.push("Career Guidance Expert Recommendation");
+    }
+
+    document.getElementById("output").innerHTML =
+      "• " + careers.join("<br>• ");
+
+    document.getElementById("result").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
